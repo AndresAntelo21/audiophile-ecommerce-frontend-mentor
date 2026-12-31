@@ -1,25 +1,48 @@
-# Audiophile
+ï»¿# Audiophile e-commerce website
 
-Tienda del reto Audiophile de Frontend Mentor construida con Next.js y App Router.
+A responsive audio equipment storefront built for the [Audiophile challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/audiophile-ecommerce-website-C8cuSd_wx).
 
-## Ejecución
+- [Live site](https://audiophile-ecommerce-frontend-mento.vercel.app)
+- [Source repository](https://github.com/AndresAntelo21/audiophile-ecommerce-frontend-mentor)
 
-Necesitas Node.js 20.9 o superior. Ejecuta `npm install` y `npm run dev`; abre http://localhost:3000. Para validar la compilación usa `npm run build` y para las pruebas `npm test`.
+![Audiophile home page](docs/captura-inicio.png)
 
-## Estructura
+## Built with
 
-- `app`: rutas, diseño principal y API del catálogo.
-- `components`: estructura compartida de la tienda.
-- `lib/product-data.json`: datos del catálogo.
-- `public/scripts`: interacción de la tienda y carrito.
-- `public/assets`: recursos originales del reto.
+- Next.js App Router, React and TypeScript
+- Tailwind CSS, CSS Grid and Flexbox
+- Motion for transitions, with reduced-motion support
+- Vitest and React Testing Library
 
-El carrito se guarda en localStorage. El checkout valida los campos y muestra una confirmación local; no procesa pagos, no envía correos ni guarda pedidos en un servidor. El IVA del 20 % está incluido en el subtotal y el envío es de $50.
+## Getting started
 
-Las páginas de catálogo se renderizan en el servidor para mostrar el contenido desde la primera respuesta. Las animaciones usan Motion y respetan la preferencia del sistema de movimiento reducido. El menú móvil y el carrito necesitan JavaScript; el carrito se recupera al abrir el checkout.
+Use Node.js 20.9 or newer. Install dependencies and start the development server:
 
-Los estilos de la interfaz utilizan utilidades de Tailwind CSS. La hoja `app/globals.css` conserva únicamente la configuración, los estilos base de elementos nativos y la animación compartida.
+```bash
+npm install
+npm run dev
+```
 
-## Sitio publicado
+Open http://localhost:3000. Run `npm test` for the test suite and `npm run build` to validate the production build.
 
-Puedes visitar la tienda en https://audiophile-ecommerce-frontend-mento.vercel.app. Los cambios enviados a la rama `main` se despliegan en Vercel.
+## Project structure
+
+- `app/` contains the Next.js route and product API handlers.
+- `components/catalog/` contains the storefront and product views.
+- `components/cart/` and `components/checkout/` contain interactive shopping flows.
+- `components/layout/` contains the shared header, footer and page shell.
+- `lib/` contains catalog data, route resolution and cart calculations.
+- `public/assets/` contains the images supplied with the challenge.
+- `test/` contains catalog, rendering and shopping-flow tests.
+
+## Implementation decisions and lessons
+
+The catalog pages render through React components on the server, so product content is present in the initial response. Shared catalog functions validate routes and look up products for both pages and API handlers. Cart state is stored in localStorage and restored on reload; invalid stored values are ignored.
+
+The checkout validates required fields and payment details. Shipping is $50 and the 20% VAT displayed in the summary is already included in the product total. Order confirmation is a local demonstration: no payment is processed, email sent or order saved to a server.
+
+Using responsive image sources and preserving their natural aspect ratios prevents the product cards from overlapping. Native dialogs handle modal focus, and motion is reduced when requested by the operating system. The test suite checks invalid routes and persisted cart data, pricing, quantity changes, checkout validation and confirmation.
+
+## Deployment
+
+The Vercel project is connected to this repository. Changes pushed to `main` trigger a production deployment.
