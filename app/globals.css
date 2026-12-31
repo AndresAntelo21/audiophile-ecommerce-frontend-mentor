@@ -1,13 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap");
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @source "../components";
-@source "../public/scripts";
 
 @layer base {
   * { @apply box-border; }
-  body { @apply m-0 bg-[#fafafa] text-[15px] leading-[1.67] text-black; font-family: Manrope, Arial, sans-serif; }
+  body { @apply m-0 bg-[#fafafa] text-[0.9375rem] leading-[1.67] text-black; font-family: Manrope, Arial, sans-serif; }
   a { @apply text-inherit no-underline; }
   button, input { font: inherit; }
   button { @apply cursor-pointer; }
@@ -16,26 +15,19 @@
   picture img { @apply h-auto w-full object-cover; }
   h1, h2, h3, p { @apply m-0; }
   h1, h2, h3 { @apply uppercase leading-[1.1] tracking-[1.4px]; }
-  h1 { @apply text-[56px] max-[600px]:text-[36px]; }
-  h2 { @apply text-[40px] max-[600px]:text-[28px]; }
-  h3 { @apply text-[18px]; }
+  h1 { @apply text-[3.5rem] max-[600px]:text-[2.25rem]; }
+  h2 { @apply text-[2.5rem] max-[600px]:text-[1.75rem]; }
+  h3 { @apply text-[1.125rem]; }
   p { @apply text-[#777]; }
   p + p { @apply mt-5; }
   [hidden] { @apply hidden!; }
   :focus-visible { @apply outline-[3px] outline-solid outline-[#d87d4a] outline-offset-4; }
-  dialog { @apply w-[min(377px,calc(100%_-_48px))] rounded-lg border-0 p-8 shadow-[0_10px_60px_#0002]; }
-  dialog::backdrop { @apply bg-black/50; }
-  #cart-dialog { @apply fixed mt-[115px] mr-[max(calc((100vw_-_1110px)/2),24px)] mb-auto ml-auto; }
-  #confirmation-dialog { @apply w-[min(540px,calc(100%_-_48px))] p-12 max-[600px]:p-8; }
-  #confirmation-dialog h2 { @apply mb-6 text-[32px]; }
 }
 
-@layer components {
-  .footer .wrap::before { content: ""; @apply absolute -top-[75px] left-0 h-1 w-[101px] bg-[#d87d4a] max-[600px]:left-1/2 max-[600px]:-translate-x-1/2; }
-  @keyframes surface-enter { from { opacity: 0; transform: translateY(-8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  dialog[open], .mobile-menu:not([hidden]) { animation: surface-enter .22s ease-out both; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    dialog[open], .mobile-menu:not([hidden]) { animation: none; }
-  }
+@keyframes surface-enter {
+  from { opacity: 0; transform: translateY(-8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
