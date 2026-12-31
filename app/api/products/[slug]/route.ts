@@ -1,7 +1,7 @@
-import { NextResponse } from 'next/server';
-import products from '../../../../lib/product-data.json';
+﻿import { NextResponse } from 'next/server';
+import { getProduct } from '../../../../lib/catalog';
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = products.find(item => item.slug === slug);
+  const product = getProduct(slug);
   return product ? NextResponse.json(product) : NextResponse.json({ message: 'Product not found' }, { status: 404 });
 }
