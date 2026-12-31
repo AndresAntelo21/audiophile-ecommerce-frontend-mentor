@@ -16,7 +16,7 @@ A responsive audio equipment storefront built for the [Audiophile challenge on F
 
 ## Getting started
 
-Use Node.js 20.9 or newer. Install dependencies and start the development server:
+Use Node.js 24.15 or newer in the 24.x series, or Node.js 26 or newer. Install dependencies and start the development server:
 
 ```bash
 npm install
